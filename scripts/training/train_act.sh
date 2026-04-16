@@ -20,7 +20,7 @@ echo "Extra args: ${EXTRA_ARGS}"
 echo "=========================================="
 
 # Change to AIC workspace (where LeRobot is available)
-cd /devel/ws_aic_dexter/src/dexter
+cd ~/devel/ws_aic_dexter/src/dexter
 
 # Run LeRobot training
 pixi run lerobot-train \

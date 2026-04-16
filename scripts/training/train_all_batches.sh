@@ -13,7 +13,7 @@ set -e
 
 DATASET_ROOT="/home/sha/aic_datasets/dataset_v1_orientation"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-LOG_DIR="/devel/ws_aic_dexter/src/dexter/outputs/training_logs"
+LOG_DIR="$HOME/devel/ws_aic_dexter/src/dexter/outputs/training_logs"
 mkdir -p ${LOG_DIR}
 
 # Parse command-line arguments
@@ -79,7 +79,7 @@ if [ $SKIP_COMBINED -eq 0 ]; then
     echo ">>> Training ACT on combined dataset (all 8 batches)..."
     echo ">>> Start time: $(date)"
 
-    cd /devel/ws_aic_dexter/src/dexter
+    cd ~/devel/ws_aic_dexter/src/dexter
 
     pixi run lerobot-train \
       --dataset.repo_id=local/combined_v1 \

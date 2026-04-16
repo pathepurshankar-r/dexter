@@ -152,10 +152,12 @@ def main():
     parser = argparse.ArgumentParser(
         description="Monitor ACT training progress from TensorBoard events"
     )
+    # Expand home directory in default path
+    default_logdir = os.path.expanduser("~/devel/ws_aic_dexter/src/dexter/outputs/train")
     parser.add_argument(
         "--logdir",
         type=str,
-        default="/devel/ws_aic_dexter/src/dexter/outputs/train",
+        default=default_logdir,
         help="Training log directory (default: outputs/train)",
     )
     parser.add_argument(

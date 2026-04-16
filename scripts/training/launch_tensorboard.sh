@@ -7,7 +7,7 @@
 # Open in browser: http://localhost:6006
 
 PORT="${1:-6006}"
-LOG_DIR="/devel/ws_aic_dexter/src/dexter/outputs/train"
+LOG_DIR="$HOME/devel/ws_aic_dexter/src/dexter/outputs/train"
 
 if [ ! -d "${LOG_DIR}" ]; then
     echo "Error: Log directory not found: ${LOG_DIR}"
@@ -26,6 +26,6 @@ echo ""
 echo "Press Ctrl+C to stop TensorBoard"
 echo "=========================================="
 
-cd /devel/ws_aic_dexter/src/dexter
+cd ~/devel/ws_aic_dexter/src/dexter
 
 pixi run tensorboard --logdir=${LOG_DIR} --port=${PORT} --bind_all
