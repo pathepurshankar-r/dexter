@@ -84,8 +84,8 @@ if [ $SKIP_COMBINED -eq 0 ]; then
     pixi run lerobot-train \
       --dataset.repo_id=local/combined_v1 \
       --dataset.root=${DATASET_ROOT} \
-      --dataset.episodes='batch_001+batch_002+batch_003+batch_004+batch_005+batch_006+batch_007+batch_008' \
       --policy.type=act \
+      --policy.repo_id=local/act-combined-v1 \
       --policy.chunk_size=100 \
       --policy.n_action_steps=100 \
       --output_dir=outputs/train/act_combined_v1 \
@@ -96,7 +96,6 @@ if [ $SKIP_COMBINED -eq 0 ]; then
       --eval_freq=10000 \
       --policy.device=cuda \
       --seed=42 \
-      --wandb.enable=false \
       2>&1 | tee ${LOG_DIR}/act_combined_v1.log
 
     echo ">>> Finished combined training at $(date)"

@@ -27,6 +27,7 @@ pixi run lerobot-train \
   --dataset.repo_id=local/${BATCH_NAME} \
   --dataset.root=${DATASET_ROOT}/${BATCH_NAME} \
   --policy.type=act \
+  --policy.repo_id=local/act-${BATCH_NAME} \
   --policy.chunk_size=100 \
   --policy.n_action_steps=100 \
   --output_dir=outputs/train/act_${BATCH_NAME} \
@@ -37,7 +38,6 @@ pixi run lerobot-train \
   --eval_freq=10000 \
   --policy.device=cuda \
   --seed=42 \
-  --wandb.enable=false \
   ${EXTRA_ARGS}
 
 echo "Training completed!"

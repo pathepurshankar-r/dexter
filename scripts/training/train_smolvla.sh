@@ -32,6 +32,7 @@ pixi run lerobot-train \
   --dataset.repo_id=local/${BATCH_NAME} \
   --dataset.root=${DATASET_ROOT}/${BATCH_NAME} \
   --policy.type=smolvla \
+  --policy.repo_id=local/smolvla-${BATCH_NAME} \
   --output_dir=outputs/train/smolvla_${BATCH_NAME} \
   --batch_size=8 \
   --steps=100000 \
@@ -40,7 +41,6 @@ pixi run lerobot-train \
   --eval_freq=10000 \
   --policy.device=cuda \
   --seed=42 \
-  --wandb.enable=false \
   ${EXTRA_ARGS}
 
 echo "SmolVLA training completed!"
