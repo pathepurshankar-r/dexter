@@ -173,6 +173,67 @@ Manages trial execution, validates participant models, and collects scoring data
 
 ---
 
+## ACT Training Pipeline (Dexter Team)
+
+**Quick Start: Train and Evaluate ACT Models**
+
+This team has implemented a complete **Action Chunking with Transformers (ACT)** training pipeline for the cable insertion task. The pipeline includes:
+
+- ✅ **Dataset Validation:** Verify dataset integrity and specifications
+- ✅ **Training Scripts:** Automated training on individual and combined batches
+- ✅ **Model Monitoring:** TensorBoard integration and training metrics
+- ✅ **Custom Policy:** `RunACTCustom.py` with 32-dim observations and 7-dim delta-pose actions
+- ✅ **Comprehensive Documentation:** Training and evaluation guides
+
+### Quick Start
+
+**1. Validate Dataset**
+```bash
+cd ~/devel/ws_aic_dexter/src/dexter
+pixi run python3 scripts/validate_dataset.py
+```
+
+**2. Start Training**
+```bash
+cd scripts/training
+./train_all_batches.sh  # ~40 hours to train all batches
+```
+
+**3. Monitor Progress**
+```bash
+./launch_tensorboard.sh 6006  # Open http://localhost:6006
+```
+
+**4. Evaluate Checkpoints**
+```bash
+export ACT_CHECKPOINT_PATH=outputs/train/act_combined_v1/checkpoints/100000
+pixi run ros2 run aic_model aic_model \
+  --ros-args \
+  -p use_sim_time:=true \
+  -p policy:=aic_example_policies.ros.RunACTCustom
+```
+
+### Documentation
+
+- **[ACT Training Guide](./docs/ACT_Training_Guide.md):** Complete explanation of ACT theory, our implementation, and training procedures
+- **[ACT Evaluation Guide](./docs/ACT_Evaluation_Guide.md):** How to run evaluations, compare checkpoints, and debug failures
+
+### Key Files
+
+- **Training Scripts:** `scripts/training/` (train_act.sh, train_smolvla.sh, train_all_batches.sh, etc.)
+- **Dataset Validation:** `scripts/validate_dataset.py`
+- **Custom Policy:** `aic_example_policies/aic_example_policies/ros/RunACTCustom.py`
+- **Configuration:** Uses 32-dim observations (with force/torque) and 7-dim delta-pose actions in TCP frame
+
+### Dataset & Configuration
+
+- **Location:** `/home/sha/aic_datasets/dataset_v1_orientation/` (8 batches, 175 episodes, ~90k frames)
+- **Observation:** 32-dim [tcp_pose, tcp_vel, tcp_error, joints, force, torque]
+- **Action:** 7-dim [delta_pos, delta_quat] in gripper/tcp frame
+- **Training:** 100k steps per batch, 200k steps for combined dataset
+- **GPU:** RTX 4070, batch_size=16
+
+---
 
 ## Support and Resources
 
