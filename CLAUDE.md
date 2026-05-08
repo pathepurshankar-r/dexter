@@ -308,3 +308,6 @@ ros2 bag play trial_01           # Playback (respects sim time)
 - **AIC Interfaces**: `docs/aic_interfaces.md`
 - **Submission**: `docs/submission.md`
 - **Troubleshooting**: `docs/troubleshooting.md`
+
+#Notes
+- Add Claude Hooks for running the automated tests
